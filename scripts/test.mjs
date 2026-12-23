@@ -29,6 +29,7 @@ try {
   for (const route of routes) {
     await page.goto(origin+route)
     await page.evaluate(()=>document.fonts.ready)
+    assert.equal(await page.title(),'0x2p')
     assert.equal(await page.isVisible("#entrance"),false)
     await page.evaluate(()=>Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()})))
     const checks=await page.evaluate(()=>({
@@ -75,6 +76,8 @@ try {
     assert.equal(await page.getByRole('navigation').getByRole('link').count(),3)
   }
   await page.setViewportSize({width:390,height:844})
+  // Allow the breakpoint change event to run before simulating the first swipe.
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))
   await page.evaluate(()=>window.scrollTo(0,210))
   await page.waitForSelector('.dock.is-hidden')
   await page.evaluate(()=>window.scrollTo(0,145))

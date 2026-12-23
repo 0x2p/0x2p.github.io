@@ -152,7 +152,7 @@ article h3 { font-size:22px;margin-top:12px }
   .brand:hover img { transform:translateY(-3px) rotate(-7deg) }
   .hero:hover .starlight { opacity:1 }
   .btn:hover,.card:hover,.enlarge:hover { border-color:var(--accent);transform:translateY(-3px) }
-  .btn.primary:hover { background:color-mix(in srgb,var(--accent) 84%,white);box-shadow:0 6px 26px color-mix(in srgb,var(--accent) 21%,transparent) }
+  .detail .btn.primary:hover { background:color-mix(in srgb,var(--accent) 84%,white);box-shadow:0 6px 26px color-mix(in srgb,var(--accent) 21%,transparent) }
   .btn:hover .down { transform:translateY(3px) }
   .card:hover .discover svg { translate:4px 0 }
   [dir=rtl] .card:hover .discover svg { translate:-4px 0 }
@@ -266,7 +266,7 @@ article h3 { font-size:22px;margin-top:12px }
 :is(.intro,.entry) .btn {
   --cut:polygon(9px 0,calc(100% - 9px) 0,calc(100% - 9px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 9px,100% 9px,100% calc(100% - 9px),calc(100% - 3px) calc(100% - 9px),calc(100% - 3px) calc(100% - 3px),calc(100% - 9px) calc(100% - 3px),calc(100% - 9px) 100%,9px 100%,9px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 9px),0 calc(100% - 9px),0 9px,3px 9px,3px 3px,9px 3px);
   --face:#0f2944; --rim:#5984aa; --edge:#234566; --highlight:#284f71;
-  position:relative;isolation:isolate;border:none;border-radius:0;
+  position:relative;isolation:isolate;border:none;border-radius:11px;
   padding:0 22px 4px;height:56px;gap:12px;font-size:17px;font-weight:700;
   background:none;box-shadow:none;filter:drop-shadow(0 4px 0 #041421);
   transition:transform .18s var(--ease),filter .18s;
@@ -286,8 +286,9 @@ article h3 { font-size:22px;margin-top:12px }
   .intro .outward { --dx:1.4142px;--dy:-1.4142px }
 }
 @media(hover:hover) {
-  :is(.intro,.entry) .btn:hover { filter:brightness(1.1) drop-shadow(0 6px 9px #5abbff50);transform:translateY(-3px) }
+  :is(.intro,.entry) .btn:hover { filter:brightness(1.035) drop-shadow(0 4px 0 #041421) drop-shadow(0 3px 9px #5abbff47);transform:translateY(-2px) }
 }
+:is(.intro,.entry) .btn:focus-visible { outline:2px solid #acf0ff;outline-offset:5px }
 :is(.intro,.entry) .btn:active { transform:translateY(3px);filter:none }
 :is(.intro,.entry) .btn:active::after { bottom:3px }
 @container (width < 456px) {

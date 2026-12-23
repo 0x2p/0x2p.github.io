@@ -72,3 +72,17 @@ html[lang=en] #entrance .entry-actions .btn {min-width:255px;font-size:17px;font
   .entry-language {top:2px}
 }
 @media(prefers-reduced-motion:reduce){.entry-valley canvas{display:none}}
+/* A pool of light grows from the selected sound control. */
+.entry-light {
+  position:fixed;pointer-events:none;translate:-50% -50%;
+  width:clamp(260px,45vmin,530px);aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle,#dafaff9c,#66d2ff5c 22%,#319aff26 48%,transparent 70%);
+}
+.entry-light i {
+  position:absolute;top:50%;left:50%;width:3px;height:3px;
+  background:#efffff;box-shadow:0 0 7px 2px #58cdff;
+}
+.entry-light i:nth-child(3n) {
+  box-shadow:2px 0 #a2e6ff,-2px 0 #a2e6ff,0 2px #a2e6ff,0 -2px #a2e6ff,0 0 11px 3px #63beff;
+}

@@ -213,22 +213,47 @@ document.addEventListener('input',event=>{
   }
 })
 
-// Sweep the entrance away in staggered, pixel-sized steps.
-function revealSite(gate: HTMLDialogElement) {
-  const columns = Math.min(48, Math.ceil(innerWidth / 28))
-  const frames = Array.from({length: 28}, (_, frame) => {
-    const edge = Array.from({length: columns}, (_, column) => {
-      const x = column / columns
-      const lag = Math.abs(x - .5) * 14 + (column * 7 % 5)
-      const y = Math.max(0, Math.min(100, Math.round((frame-lag)*7)))
-      return `${100*x}% ${y}%,${100*(column+1)/columns}% ${y}%`
-    })
-    return {clipPath:`polygon(0 100%,${edge.join(',')},100% 100%)`}
-  })
-  gate.querySelector('.entry-menu')!.animate([
-    {opacity:1}, {opacity:0,transform:'translateY(-22px) scale(1.04)'}
-  ],{duration:240,fill:'forwards'})
-  return gate.animate(frames,{duration:720,easing:'cubic-bezier(.42,0,.26,1)',fill:'forwards'}).finished
+// Let the selected button dissolve into the same cool lights as the glade.
+async function revealSite(gate: HTMLDialogElement, choice: HTMLButtonElement) {
+  const box=choice.getBoundingClientRect()
+  const light=document.createElement('div')
+  light.className='entry-light'
+  light.setAttribute('aria-hidden','true')
+  light.style.left=box.left+box.width/2+'px'
+  light.style.top=box.top+box.height/2+'px'
+  gate.append(light)
+  const ease='cubic-bezier(.2,.72,.28,1)'
+  light.animate([
+    {opacity:0,transform:'scale(.36)'},
+    {opacity:.95,transform:'scale(.9)',offset:.32},
+    {opacity:0,transform:'scale(1.9)'}
+  ],{duration:690,fill:'both'})
+  for(let i=0;i<16;i++){
+    const mote=document.createElement('i')
+    const angle=i*Math.PI/8
+    const radius=60+(i*41)%84
+    const x=radius*Math.cos(angle)
+    const y=radius*Math.sin(angle)-44
+    light.append(mote)
+    mote.animate([
+      {opacity:0,transform:'translate(0,0)'},
+      {opacity:1,offset:.18},
+      {opacity:0,transform:`translate(${x}px,${y}px)`}
+    ],{duration:540,delay:(i%4)*18,easing:ease,fill:'both'})
+  }
+  gate.querySelectorAll('.entry-menu,.entry-language').forEach(el=>el.animate([
+    {opacity:1},{opacity:0,transform:'translateY(-12px)'}
+  ],{duration:260,easing:ease,fill:'forwards'}))
+  document.querySelectorAll('.intro > *').forEach((el,i)=>el.animate([
+    {opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}
+  ],{duration:340,delay:280+i*52,easing:ease,fill:'backwards'}))
+  try {
+    await gate.animate([{opacity:1},{opacity:0}],{
+      delay:160,duration:540,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'
+    }).finished
+  } finally {
+    light.remove()
+  }
 }
 
 let entered = false
@@ -239,18 +264,18 @@ function entrance(){
   try { if(sessionStorage.getItem('0x2p-entered')) return } catch {}
   gate.showModal()
   animateNight(gate.querySelector('canvas')!)
-  function enter(music:boolean, animate:boolean){
+  function enter(music:boolean, choice?:HTMLButtonElement){
     if(entered)return
     entered=true
     try { sessionStorage.setItem('0x2p-entered','1') } catch {}
     if(music && audio().paused) button('#play').click()
-    if(animate && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
-      revealSite(gate).then(()=>gate.close(),()=>gate.close())
+    if(choice && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+      revealSite(gate,choice).then(()=>gate.close(),()=>gate.close())
     } else gate.close()
   }
-  gate.oncancel=e=>{ e.preventDefault(); enter(false,false) }
+  gate.oncancel=e=>{ e.preventDefault(); enter(false) }
   gate.querySelectorAll<HTMLButtonElement>('[data-entry]').forEach(btn=>{
-    btn.onclick=e=>enter(btn.dataset.entry==='music',e.detail>0)
+    btn.onclick=e=>enter(btn.dataset.entry==='music',e.detail>0?btn:undefined)
   })
 }
 
