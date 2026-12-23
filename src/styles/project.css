@@ -1,0 +1,69 @@
+.detail{background:none;--edge:color-mix(in srgb,var(--accent) 22%,var(--ground));--wash:color-mix(in srgb,var(--accent) 10%,var(--ground))}
+.product-hero{position:relative;isolation:isolate;background:var(--ground);padding-bottom:36px}
+.product-art{position:absolute;inset-block:0;inset-inline-end:0;width:59%;overflow:hidden;z-index:-1;mask-image:linear-gradient(transparent,#000 14%,#000 78%,transparent)}
+.product-art img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.product-art:after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 52%,var(--ground) 94%)}
+html[dir=ltr] .product-art:after{transform:scaleX(-1)}
+.product-art i{position:absolute;display:block;width:80px;height:2px;opacity:0;background:linear-gradient(90deg,white,transparent);animation:comet var(--flight) linear var(--offset) infinite}
+@keyframes comet{0%{opacity:0;transform:rotate(-32deg)}8%{opacity:.9}25%,100%{opacity:0;transform:translate(-180px,112px) rotate(-32deg)}}
+.detail .overview{display:block;margin:0;width:44%}
+.detail-copy h1 small{font-size:.34em;color:var(--accent);font-weight:500}
+.detail-copy h1{margin-block:10px 14px}
+.detail .back{margin:18px 0 42px}
+.jump{display:inline-flex;margin-top:26px;gap:9px;font-size:15px;color:var(--muted);height:36px}
+.jump:hover,.detail .back:hover{color:var(--accent)}
+.tour .gallery{display:grid;grid-template-columns:minmax(0,1fr) 28%;align-items:center;gap:24px}
+.gallery .enlarge{box-shadow:0 16px 56px #02020780;border:1px solid var(--edge)}
+.enlarge:hover span{color:var(--accent)}
+.tour .gallery-tabs{flex-direction:column;margin:0;gap:16px}
+.tour .gallery-tabs button{padding:8px;display:grid;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:15px;font-weight:550}
+.tour .gallery-tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--wash)}
+.gallery-tabs img{width:100%;height:auto;border-radius:9px;opacity:.62;transition:opacity .25s}
+.gallery-tabs button:is(:hover,[aria-pressed=true]) img{opacity:1}
+.detail .features{padding-block:78px}
+.detail .features>div:last-child{gap:18px}
+.detail article,.install{border:1px solid var(--edge);background:linear-gradient(145deg,var(--wash),var(--ground));padding:27px;border-radius:18px}
+.detail article svg{color:var(--accent);margin-bottom:24px}
+.detail article{position:relative}
+.detail article span{position:absolute;direction:inherit;inset-inline-end:24px;top:28px;font-size:19px;color:var(--dim)}
+.install{display:flex;align-items:center;gap:30px;padding:35px;background:linear-gradient(110deg,var(--wash),var(--panel))}
+.install h2{font-size:24px}
+.install p{color:var(--muted);line-height:1.8;margin-top:8px}
+.install a{flex-shrink:0}
+.detail .changes{position:relative;padding-inline-start:28px}
+.detail .changes:before{content:'';position:absolute;inset-inline-start:5px;top:30px;bottom:30px;width:1px;background:var(--edge)}
+.detail .change{position:relative;border:0;background:#1011268c;border-radius:15px;margin-bottom:12px;padding:24px}
+.detail .change:before{content:'';position:absolute;inset-inline-start:-28px;top:30px;height:11px;width:11px;background:var(--accent);box-shadow:0 0 15px var(--accent)}
+.detail .change:hover{background:var(--wash)}
+.detail .change strong{font-weight:700}
+@media(max-width:1000px){
+ .product-art{width:56%}
+ .detail .overview{width:49%}
+ .tour .gallery{gap:15px}
+ .detail article{padding:20px}
+ .install{gap:18px;padding:24px}
+ .install img{width:76px;height:auto}
+}
+@media(max-width:760px){
+ .product-hero{display:flex;flex-direction:column-reverse;padding:0}
+ .product-art{position:relative;width:100%;height:clamp(180px,52vw,310px);mask-image:linear-gradient(transparent,#000 13%,#000 77%,transparent)}
+ .product-art:after{display:none}
+ .detail .overview{width:100%}
+ .detail .back{margin:10px 0 19px}
+ .detail-copy h1{font-size:46px}
+ .jump{margin:12px 0 4px}
+ .tour .gallery{grid-template-columns:1fr}
+ .tour .gallery-tabs{flex-direction:row;gap:10px}
+ .tour .gallery-tabs button{flex:1;font-size:13px;gap:5px;padding:5px}
+ .detail .features{padding-block:48px}
+ .detail article svg{margin-bottom:10px}
+ .install{display:grid;grid-template-columns:1fr auto;position:relative}
+ .install img{position:absolute;inset-inline-end:16px;top:16px;width:48px}
+ .install h2{font-size:21px;padding-inline-end:42px;min-height:40px}
+ .install div,.install a{grid-column:1/-1}
+ .detail .change{padding:16px}
+ .detail .section-head h2{font-size:22px}
+ .detail .text-link{font-size:13px}
+ .detail .changes{padding-inline-start:20px}
+ .detail .change:before{inset-inline-start:-20px}
+}

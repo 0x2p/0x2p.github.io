@@ -1,0 +1,78 @@
+---
+import Shell from '../../components/Shell.astro'
+import Changes from '../../components/Changes.astro'
+import Icon from '../../components/Icon.astro'
+import { home, projects, type Project } from '../../data/projects'
+
+export function getStaticPaths() {
+  return projects.flatMap(project => [undefined, 'en'].map(lang => ({
+    params: { lang, slug: project.slug },
+    props: { project }
+  })))
+}
+interface Props { project: Project }
+const { project: p } = Astro.props
+const ar = !Astro.params.lang
+const lang = ar ? 'ar' : 'en'
+const desktop = p.type==='windows'
+const symbols=desktop ? ['grid','layers','expand'] as const : ['globe','cabin','history'] as const
+const shots=p.images.map((caption,i)=>({ caption:caption[lang], url:'/images/'+p.slug+'-'+lang+'-'+i+'.webp' }))
+---
+<Shell {lang} slug={p.slug} title={p.name[lang]+' — '+p.platform[lang]+' | 0x2p'} description={p.description[lang]}>
+  <div class="detail" style={'--accent:'+p.accent}>
+    <div class="product-hero">
+      <div class="product-art" aria-hidden="true">
+        <img src={'/images/'+p.slug+'-cover.webp'} fetchpriority="high" width="1152" height="380" alt=""/>
+          {p.emblem && <img class="emblem" src={p.emblem} alt="" width="512" height="512"/>}
+        {Array.from({length:7},(_,i)=><i style={'--flight:'+(3.7+i*.45)+'s;--offset:-'+(2+i*1.57)+'s;left:'+(15+i*12)+'%;top:'+(3+i%3*5)+'%'}></i>)}
+      </div>
+    <div class="wrap">
+      <a class="back" href={home(lang)+'#projects'}><Icon name="arrow" size={17}/>{ar?'جميع المشاريع':'All projects'}</a>
+      <div class="overview">
+        <div class="detail-copy">
+          <div class="meta"><Icon name={desktop?'windows':'globe'} size={16}/>{p.platform[lang]}{p.updates[0].version&&<bdi dir="ltr">{p.updates[0].version}</bdi>}</div>
+          <h1>{p.name[lang]} <small dir={ar?'ltr':'rtl'}>{ar?p.name.en:p.name.ar}</small></h1>
+          <p>{p.description[lang]}</p>
+          <div class="actions">
+            <a class="btn primary" href={p.action.url}>{p.action.label[lang]}<Icon name={desktop?'download':'open'} size={18}/></a>
+            <a class="btn" href={p.repo} dir="ltr"><Icon name="github"/>GitHub</a>
+          </div>
+          <a class="jump" href="#tour"><Icon name="down" size={16}/>{ar?'جولة في الواجهة':'Explore the interface'}</a>
+        </div>
+      </div>
+    </div>
+    </div>
+    <section class="wrap section tour" id="tour">
+      <div class="section-head"><h2><Icon name="layers" size={27}/>{ar?'جولة في الواجهة':'Interface tour'}</h2></div>
+        <div class="gallery">
+          <button class="enlarge" aria-label={ar?'تكبير الصورة':'Enlarge screenshot'}>
+            <img width="1120" height="760" alt={shots[0].caption} src={shots[0].url}/>
+            <span><Icon name="expand"/></span>
+          </button>
+          <div class="gallery-tabs">
+            {shots.map((shot,i)=><button data-shot={shot.url} aria-pressed={i===0}><img alt="" src={shot.url} width="1120" height="760"/><span>{shot.caption}</span></button>)}
+          </div>
+          <dialog aria-label={p.name[lang]} data-focus={p.focus?.[lang] ?? .5}>
+            <span class="pan-tip">{ar?'اسحب أفقيًا لاستعراض الصورة':'Swipe horizontally to explore'}</span>
+            <button class="dismiss" aria-label={ar?'إغلاق':'Close'}><Icon name="close"/></button>
+            <img alt={shots[0].caption} src={shots[0].url} width="1120" height="760"/>
+          </dialog>
+        </div>
+    </section>
+    <section class="wrap features section">
+      <div class="section-head"><h2><Icon name="stars" size={26}/>{ar?'المميزات':'Features'}</h2></div>
+      <div>
+        {p.features.map((f,i)=><article><Icon name={symbols[i] ?? "stars"} size={29}/><span dir="ltr">0{i+1}</span><h3>{f.title[lang]}</h3><p>{f.body[lang]}</p></article>)}
+      </div>
+    </section>
+    <section class="wrap install">
+      <img width="112" height="112" alt="" src={p.emblem ?? '/images/'+p.slug+'.webp'}/>
+      <div>
+        <h2>{desktop?(ar?'التحميل والتثبيت':'Download and install'):(ar?'قبل بدء النقل':'Before transferring')}</h2>
+        <p>{p.note[lang]}</p>
+      </div>
+      <a class="btn primary" href={p.action.url}>{p.action.label[lang]}<Icon name={desktop?'download':'open'} size={18}/></a>
+    </section>
+    <Changes {lang} project={p}/>
+  </div>
+</Shell>

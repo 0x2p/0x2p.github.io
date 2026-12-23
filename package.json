@@ -1,0 +1,31 @@
+{
+  "name": "0x2p.github.io",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4328",
+    "test": "node scripts/test.mjs",
+    "performance": "node scripts/performance.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/handjet": "^5.3.2",
+    "@fontsource-variable/pixelify-sans": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource-variable/vazirmatn": "5.3.1",
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "axe-core": "latest",
+    "playwright": "latest",
+    "sharp": "latest",
+    "typescript": "~5.9.3"
+  }
+}

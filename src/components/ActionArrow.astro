@@ -1,0 +1,7 @@
+---
+interface Props { external?: boolean }
+const { external = false } = Astro.props
+---
+<svg class:list={['action-arrow', external ? 'outward' : 'downward']} width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+  <path transform={external ? 'rotate(-135 8 8)' : undefined} d="M8 2v12m-5-5 5 5 5-5"/>
+</svg>

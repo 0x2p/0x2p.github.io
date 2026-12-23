@@ -1,0 +1,85 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import { home, profile, type Language } from '../data/projects'
+import Entrance from './Entrance.astro'
+import Icon from './Icon.astro'
+import Wordmark from './Wordmark.astro'
+import '../styles/site.css'
+import '../styles/project.css'
+import '../styles/controls.css'
+interface Props { lang: Language; title: string; description: string; slug?: string }
+const { lang, title, description, slug } = Astro.props
+const ar = lang === 'ar'
+const root = home(lang)
+const suffix = slug ? slug+'/' : ''
+const opposite = ar ? 'en' : 'ar'
+const symbols=['cabin','layers','history'] as const
+const links = [
+  {href: root, label: ar?'الرئيسية':'Home'},
+  {href: root+'#projects', label: ar?'المشاريع':'Projects'},
+  {href: root+'#updates', label: ar?'التحديثات':'Updates'}
+]
+---
+<!doctype html>
+<html lang={lang} dir={ar?'rtl':'ltr'}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <meta name="theme-color" content="#060719"/>
+    <link rel="icon" type="image/svg+xml" href="/mark.svg"/>
+    <link rel="canonical" href={new URL(root + suffix, Astro.site)}/>
+    <link rel="alternate" hreflang="ar" href={new URL('/' + suffix, Astro.site)}/>
+    <link rel="alternate" hreflang="en" href={new URL('/en/' + suffix, Astro.site)}/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content={new URL(root + suffix, Astro.site)}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:image" content={new URL('/images/night.webp', Astro.site)}/>
+    <script is:inline>
+      try {
+        if (!sessionStorage.getItem('0x2p-entered')) {
+          document.documentElement.classList.add('entering')
+          setTimeout(() => document.documentElement.classList.remove('entering'), 3500)
+        }
+      } catch {}
+    </script>
+    <ClientRouter fallback="swap"/>
+  </head>
+  <body>
+    <a class="skip" href="#main">{ar?'تخطّ إلى المحتوى':'Skip to content'}</a>
+    <header class="wrap">
+      <a class="brand" href={root} dir="ltr" aria-label="0x2p">
+        <img src="/mark.svg" alt="" width="40" height="40"/>
+        <Wordmark/>
+      </a>
+      <nav id="navigation" aria-label={ar?'التنقل الرئيسي':'Main navigation'}>
+        <span class="nav-track" aria-hidden="true"></span>
+        {links.map(({label,href}, i) => <a href={href} aria-current={i===(slug?1:0)?(slug?'location':'page'):undefined}><Icon name={symbols[i]} size={18}/>{label}</a>)}
+      </nav>
+      <div class="controls">
+        <a class="language" href={home(opposite)+suffix} hreflang={opposite} lang={opposite} aria-label={ar?'EN · English':'عربي'}>
+          <Icon name="globe" size={17}/>{ar?'EN':'عربي'}
+        </a>
+        <div class="music" dir="ltr">
+          <audio loop id="audio" transition:persist="night" src="/audio/night.mp3" preload="none"></audio>
+          <button id="play" aria-label={ar?'تشغيل الموسيقى':'Play music'} title={ar?'تشغيل الموسيقى':'Play music'}>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8.5h3l4.1-3.6Q12.5 3.7 12.5 6v12q0 2.3-1.4 1.1L7 15.5H4q-1.5 0-1.5-1.5v-4Q2.5 8.5 4 8.5ZM17 10l4 4m0-4-4 4"/></svg>
+            <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div class="level"><input type="range" id="volume" min="0" max="1" step="0.01" value="0.12" aria-label={ar?'مستوى الصوت':'Volume'}/></div>
+          <span id="audio-status" role="status"></span>
+        </div>
+        <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label={ar?'القائمة':'Menu'}><Icon name="menu"/><Icon name="close"/></button>
+      </div>
+    </header>
+    <main id="main"><slot/></main>
+    <footer class="wrap">
+      <span dir="ltr"><img width="32" height="32" src="/mark.svg" alt=""/>© {new Date().getFullYear()} 0x2p</span>
+      <a href={profile} dir="ltr"><Icon name="github" size={18}/> GitHub <Icon name="open" size={13}/></a>
+    </footer>
+    <Entrance ar={ar} alternate={home(opposite)+suffix}/>
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

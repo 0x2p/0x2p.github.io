@@ -1,0 +1,81 @@
+---
+import ActionArrow from '../../components/ActionArrow.astro'
+import Shell from '../../components/Shell.astro'
+import Wordmark from '../../components/Wordmark.astro'
+import Icon from '../../components/Icon.astro'
+import Changes from '../../components/Changes.astro'
+import { projects, home, profile } from '../../data/projects'
+
+export function getStaticPaths() {
+  return [{params:{lang:undefined}},{params:{lang:'en'}}]
+}
+const ar = !Astro.params.lang
+const lang = ar?'ar':'en'
+const intro = ar?'مطوّر مستقل أبني أدوات مفتوحة المصدر تسهّل عليك التعامل مع ملفاتك.':'An independent developer building open-source tools that make working with files easier.'
+---
+<Shell {lang} title={ar?'0x2p — مطوّر مستقل ومشاريع مفتوحة المصدر':'0x2p — Independent developer and open-source projects'} description={intro}>
+  <section class="hero">
+    <div class="scene" aria-hidden="true">
+      <div class="landscape">
+        <img src="/images/night.webp" fetchpriority="high" alt="" width="2002" height="786"/>
+        <canvas width="1001" height="393"></canvas>
+      </div>
+      <div class="starlight"></div>
+    </div>
+    <div class="wrap">
+      <div class="intro">
+        <h1 dir="ltr"><span class="sr-only">0x2p</span><Wordmark/></h1>
+        <p class="bio">{intro}</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">
+            <svg width="26" height="24" viewBox="0 0 26 24" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="#321b49" d="M2 1h8v2h2v1h10v2h2v3h2v5h-1v4h-1v3h-2v2H2v-1H0V3h2Z"/>
+              <path fill="#ed8429" d="M2 3h7v2h2v1h11v4H5v4H4v4H2Z"/>
+              <path fill="#ffdb67" d="M2 3h7v2H4v7H2Z"/>
+              <path fill="#713959" d="M5 7h16v6H5Z"/>
+              <path fill="#fffaf0" d="M6 8h14v3H6Z"/>
+              <path fill="#321b49" d="M5 10h19v4H6v4H5v3H2v-4h1v-4h2Z"/>
+              <path fill="#ffac29" d="M6 11h18v3h-1v4h-1v3H4v-4h1v-3h1Z"/>
+              <path fill="#ffda50" d="M6 11h18v2h-2v3h-1v3H4v-2h1v-3h1Z"/>
+              <path fill="#fff6ab" d="M6 11h18v2H8v2H6v3H5v-4h1Z"/>
+              <path fill="#e87828" d="M4 20h18v1H4Z"/>
+              <path fill="#fffdeb" d="M17 13h1v2h2v1h-2v2h-1v-2h-2v-1h2Z"/>
+            </svg>
+            {ar?'استكشف المشاريع':'Explore projects'}
+            <ActionArrow/>
+          </a>
+          <a class="btn" dir="ltr" href={profile}><Icon name="github" size={22}/>GitHub<ActionArrow external/></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="projects">
+    <div class="section-head">
+      <h2><Icon name="folder" size={29}/>{ar?'المشاريع':'Projects'}</h2>
+      <div class="views" role="group" aria-label={ar?'طريقة عرض المشاريع':'Project layout'}>
+        <button data-view="grid" aria-pressed="true" aria-label={ar?'عرض شبكي':'Grid view'}><Icon name="grid" size={17}/></button>
+        <button data-view="list" aria-pressed="false" aria-label={ar?'عرض قائمة':'List view'}><Icon name="list" size={18}/></button>
+      </div>
+    </div>
+    <div class="cards">
+      {projects.map(p=>
+        <a class="card" href={home(lang)+p.slug+'/'} style={'--accent:'+p.accent}>
+          <div class="cover">
+            <img src={'/images/'+p.slug+'-cover.webp'} alt="" width="1152" height="380" fetchpriority="low"/>
+          {p.emblem && <img class="emblem" src={p.emblem} alt="" width="512" height="512"/>}
+          </div>
+          <div class="card-copy">
+            <h3>{p.name[lang]} {ar&&<small dir="ltr">{p.name.en}</small>}</h3>
+            <p>{p.summary[lang]}</p>
+            <div class="card-foot"><div class="meta"><Icon name={p.type==='windows'?'windows':'globe'} size={15}/>{p.platform[lang]}{p.updates[0].version&&<bdi dir="ltr">{p.updates[0].version}</bdi>}</div>
+              <span class="discover">{ar?'عرض المشروع':'View project'}<Icon name="arrow" size={17}/></span>
+            </div>
+          </div>
+          <div class="sprite"><img width="380" height="380" src={p.emblem ?? '/images/'+p.slug+'.webp'} loading="lazy" alt=""/></div>
+          <span class="card-arrow"><Icon name="arrow" size={19}/></span>
+        </a>
+      )}
+    </div>
+  </section>
+  <Changes {lang}/>
+</Shell>

@@ -1,0 +1,110 @@
+/* Let the sky show through the controls, with a stronger tint over text on mobile. */
+header, .views {
+  --glass:linear-gradient(165deg,#c9bfff13,transparent 60%),#110f343d;
+  --rim:inset 0 1px 1px #e4daff30,inset 0 -1px 1px #b598ff14,0 6px 24px #02021d26;
+  --tint:linear-gradient(155deg,#b89aff42,#8a72ea28);
+}
+nav, #play, .views, .level::before, #menu {
+  background:var(--glass);
+  box-shadow:var(--rim);
+  border-radius:100px;
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);
+  backdrop-filter:blur(18px) saturate(1.25)
+}
+nav {
+  --pad:5px;
+  position:absolute;left:50%;translate:-50% 0;
+  padding:var(--pad);gap:3px;isolation:isolate
+}
+nav a {
+  height:42px;gap:9px;padding-inline:19px;border-radius:100px;
+  justify-content:center;font-size:15px;font-weight:550;color:#d6d6ee;white-space:nowrap
+}
+nav a svg,.language svg { color:#c8c6e4;transition:color .2s,transform .22s var(--ease) }
+nav a[aria-current],nav a:focus-visible { color:#fff }
+nav a[aria-current] svg,nav a:focus-visible svg { color:#cdb7ff;filter:drop-shadow(0 0 5px #ab8aff70) }
+.nav-track,.views [aria-pressed=true] {
+  background:var(--tint);
+  box-shadow:inset 0 1px 1px #e4d4ff38,0 2px 12px #36258729;
+  border-radius:100px;color:#e4dbff
+}
+.nav-track {
+  position:absolute;top:var(--pad);bottom:var(--pad);left:0;z-index:-1;pointer-events:none
+}
+.nav-track::after {
+  content:"";position:absolute;bottom:0;left:50%;translate:-50%;width:28px;height:2px;
+  background:linear-gradient(90deg,transparent,#cfb5ff 28% 72%,transparent);
+  box-shadow:0 -2px 10px #ae80ff91;border-radius:100%
+}
+.nav-track.ready { transition:transform .28s var(--ease),width .28s var(--ease) }
+.controls { gap:18px }
+.language { font-weight:600;gap:7px;height:44px;font-size:15px;direction:ltr;border-radius:22px }
+.music { position:relative;color:#dacaff }
+#play,#menu { width:46px;height:46px;color:#ded2ff }
+#play {
+  background:radial-gradient(ellipse at 50% 38%,#c2a7ff1a,transparent 76%),#b6a0ff0a;
+  box-shadow:inset 0 1px 2px #f3eaff26,inset 0 0 12px #b89fff12,0 0 22px #9171ff0e;
+}
+#play svg { width:23px;height:23px }
+#play.playing { background-color:#a180ff17;box-shadow:inset 0 1px 2px #f3eaff33,0 0 18px #af87ff26 }
+.equalizer { display:flex;align-items:center;gap:3px;height:22px;filter:drop-shadow(0 0 4px #b496ff63) }
+.equalizer i { width:3px;height:12px;border-radius:4px;background:var(--lavender);animation:wave .58s ease-in-out alternate infinite }
+.equalizer i:nth-child(2){height:21px;animation-delay:-.42s}
+.equalizer i:nth-child(3){height:16px;animation-delay:-.21s}
+.equalizer i:nth-child(4){height:8px;animation-delay:-.32s}
+#play.playing svg,#play:not(.playing) .equalizer { display:none }
+@keyframes wave {to{transform:scaleY(.38)}}
+.level {
+  position:absolute;top:100%;left:0;padding-top:8px;opacity:0;pointer-events:none;
+  transform:translateY(-4px) scale(.96);transform-origin:18% top;
+  transition:opacity .18s,transform .22s var(--ease)
+}
+html[dir=ltr] .level { right:0;left:auto;transform-origin:82% top }
+.level::before { content:"";position:absolute;inset:8px 0 0;z-index:-1;background-color:#0d0b32a1 }
+#volume {
+  display:block;width:148px;margin:0;padding:0 18px;height:44px;appearance:none;
+  background:transparent;border-radius:30px;accent-color:var(--lavender)
+}
+#volume::-webkit-slider-runnable-track { height:5px;border-radius:5px;background:linear-gradient(90deg,#c1a7ff var(--level,12%),#ccc2ff40 var(--level,12%)) }
+#volume::-webkit-slider-thumb { appearance:none;width:14px;height:14px;background:#e5dbff;border-radius:50%;margin-top:-4.5px;box-shadow:0 0 10px #bca5ff91 }
+.music:not(.dismissed):is(:has(:focus-visible),.expanded) .level,
+.music:has(#volume:focus) .level { opacity:1;transform:none;pointer-events:auto }
+.views { padding:4px;gap:2px }
+.views button { color:#babbd7;width:40px;height:34px;border-radius:30px }
+@media (hover:hover) {
+  .music:not(.dismissed):hover .level { opacity:1;transform:none;pointer-events:auto }
+  #play:hover,#menu:hover { background-color:#ba9fff1a;color:white }
+  nav a:hover,.language:hover { color:white }
+  nav a:hover svg,.language:hover svg { color:#e1d3ff;transform:translateY(-1px) }
+}
+@media(max-width:1100px) {
+  nav a { padding-inline:13px }
+}
+@media(max-width:920px) {
+  nav a { padding-inline:11px;font-size:14px;gap:6px }
+  .controls { gap:12px }
+}
+@media(max-width:760px) {
+  #menu { display:flex }
+  #play,#menu { width:42px;height:42px }
+  #menu[aria-expanded=true] { background:var(--tint) }
+  .controls { gap:10px }
+  .language { font-size:14px;gap:5px }
+  header:has(nav.visible) { margin-bottom:78px }
+  header:has(nav.visible) + main { animation:make-room .24s var(--ease) }
+  nav {
+    display:none;top:calc(100% - 2px);width:min(100%,410px);border-radius:27px;
+    background-color:#0d1035d9;box-shadow:var(--rim),0 12px 32px #02021d60
+  }
+  nav.visible { display:flex;animation:unfold .24s var(--ease);transform-origin:top }
+  nav a { flex:1;flex-direction:column;padding:0;gap:4px;height:66px;border-radius:22px }
+  nav a svg { width:20px;height:20px }
+  .nav-track { border-radius:22px }
+}
+@media(max-width:380px) {
+  .controls { gap:7px }
+  .views button { width:34px }
+}
+@keyframes unfold { from {opacity:0;transform:translateY(-6px) scale(.98)} }
+@keyframes make-room { from {transform:translateY(-78px)} }
+@media(prefers-reduced-motion:reduce){.equalizer i,nav.visible {animation:none}}
