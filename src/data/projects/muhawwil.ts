@@ -3,7 +3,9 @@ import { copy as t, type Project } from '../schema'
 const repo = 'https://github.com/0x2p/Muhawwil'
 export default {
   slug: 'muhawwil',
-  emblem: '/images/muhawwil.webp',
+  emblem: '/images/muhawwil.svg',
+  signature: '/images/muhawwil-name.svg',
+  color: '#5b3ee4',
   name: t('مُحوّل', 'Muhawwil'),
   repo,
   accent: '#b69aff',

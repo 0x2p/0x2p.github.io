@@ -1,4 +1,6 @@
 ---
+import Glade from '../../components/Glade.astro'
+import ProjectLogo from '../../components/ProjectLogo.astro'
 import ActionArrow from '../../components/ActionArrow.astro'
 import Shell from '../../components/Shell.astro'
 import Wordmark from '../../components/Wordmark.astro'
@@ -16,10 +18,7 @@ const intro = ar?'مطوّر مستقل أبني أدوات مفتوحة الم�
 <Shell {lang} title={ar?'0x2p — مطوّر مستقل ومشاريع مفتوحة المصدر':'0x2p — Independent developer and open-source projects'} description={intro}>
   <section class="hero">
     <div class="scene" aria-hidden="true">
-      <div class="landscape">
-        <img src="/images/night.webp" fetchpriority="high" alt="" width="2002" height="786"/>
-        <canvas width="1001" height="393"></canvas>
-      </div>
+      <Glade/>
       <div class="starlight"></div>
     </div>
     <div class="wrap">
@@ -59,11 +58,8 @@ const intro = ar?'مطوّر مستقل أبني أدوات مفتوحة الم�
     </div>
     <div class="cards">
       {projects.map(p=>
-        <a class="card" href={home(lang)+p.slug+'/'} style={'--accent:'+p.accent}>
-          <div class="cover">
-            <img src={'/images/'+p.slug+'-cover.webp'} alt="" width="1152" height="380" fetchpriority="low"/>
-          {p.emblem && <img class="emblem" src={p.emblem} alt="" width="512" height="512"/>}
-          </div>
+        <a class="card" href={home(lang)+p.slug+'/'} style={`--accent:${p.accent};--brand:${p.color}`}>
+          <div class="cover"><ProjectLogo project={p}/></div>
           <div class="card-copy">
             <h3>{p.name[lang]} {ar&&<small dir="ltr">{p.name.en}</small>}</h3>
             <p>{p.summary[lang]}</p>
@@ -71,7 +67,7 @@ const intro = ar?'مطوّر مستقل أبني أدوات مفتوحة الم�
               <span class="discover">{ar?'عرض المشروع':'View project'}<Icon name="arrow" size={17}/></span>
             </div>
           </div>
-          <div class="sprite"><img width="380" height="380" src={p.emblem ?? '/images/'+p.slug+'.webp'} loading="lazy" alt=""/></div>
+          <div class="sprite"><img width="380" height="380" src={p.emblem} loading="lazy" alt=""/></div>
           <span class="card-arrow"><Icon name="arrow" size={19}/></span>
         </a>
       )}

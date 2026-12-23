@@ -11,7 +11,7 @@ try {
  await page.click('[data-entry=quiet]')
  await page.waitForSelector('#entrance',{state:'hidden'})
  await page.waitForFunction(()=>document.querySelector('.landscape canvas').getContext('2d').getImageData(350,130,1,1).data[3]>0)
- const regions={smoke:[124,79,83,100],moon:[307,85,89,94],village:[394,270,163,49],stars:[412,37,146,47]}
+ const regions={beam:[437,75,96,145],flowers:[185,383,160,105],rays:[720,125,92,110],pollen:[280,105,120,122]}
  const sample=()=>page.evaluate(regions=>{
   const ctx=document.querySelector('.landscape canvas').getContext('2d')
   return Object.entries(regions).map(([name,r])=>[name,ctx.getImageData(...r).data.reduce((sum,c)=>sum+c,0)])
@@ -25,7 +25,7 @@ try {
  const end=await sample()
  for(const [i,[name,value]] of start.entries())assert.notEqual(end[i][1],value,name)
  console.log('animation regions verified',start,end)
- await sharp({create:{width:972,height:198,channels:3,background:'#000'}}).composite(frames.map((input,i)=>({input,left:243*i,top:0}))).png().toFile('.qa/smoke.png')
+ await sharp({create:{width:972,height:198,channels:3,background:'#000'}}).composite(frames.map((input,i)=>({input,left:243*i,top:0}))).png().toFile('.qa/glade.png')
  await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}))
  await page.waitForTimeout(300)
  const idle=await sample()

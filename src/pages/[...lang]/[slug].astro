@@ -1,4 +1,5 @@
 ---
+import ProjectLogo from '../../components/ProjectLogo.astro'
 import Shell from '../../components/Shell.astro'
 import Changes from '../../components/Changes.astro'
 import Icon from '../../components/Icon.astro'
@@ -19,19 +20,16 @@ const symbols=desktop ? ['grid','layers','expand'] as const : ['globe','cabin','
 const shots=p.images.map((caption,i)=>({ caption:caption[lang], url:'/images/'+p.slug+'-'+lang+'-'+i+'.webp' }))
 ---
 <Shell {lang} slug={p.slug} title={p.name[lang]+' — '+p.platform[lang]+' | 0x2p'} description={p.description[lang]}>
-  <div class="detail" style={'--accent:'+p.accent}>
+  <div class="detail" style={`--accent:${p.accent};--brand:${p.color}`}>
     <div class="product-hero">
-      <div class="product-art" aria-hidden="true">
-        <img src={'/images/'+p.slug+'-cover.webp'} fetchpriority="high" width="1152" height="380" alt=""/>
-          {p.emblem && <img class="emblem" src={p.emblem} alt="" width="512" height="512"/>}
-        {Array.from({length:7},(_,i)=><i style={'--flight:'+(3.7+i*.45)+'s;--offset:-'+(2+i*1.57)+'s;left:'+(15+i*12)+'%;top:'+(3+i%3*5)+'%'}></i>)}
-      </div>
+
     <div class="wrap">
       <a class="back" href={home(lang)+'#projects'}><Icon name="arrow" size={17}/>{ar?'جميع المشاريع':'All projects'}</a>
       <div class="overview">
         <div class="detail-copy">
-          <div class="meta"><Icon name={desktop?'windows':'globe'} size={16}/>{p.platform[lang]}{p.updates[0].version&&<bdi dir="ltr">{p.updates[0].version}</bdi>}</div>
-          <h1>{p.name[lang]} <small dir={ar?'ltr':'rtl'}>{ar?p.name.en:p.name.ar}</small></h1>
+          <ProjectLogo project={p}/>
+          <div class="meta"><span dir="ltr">{p.name.en}</span> · <Icon name={desktop?'windows':'globe'} size={16}/>{p.platform[lang]}{p.updates[0].version&&<bdi dir="ltr">{p.updates[0].version}</bdi>}</div>
+          <h1 class="sr-only">{p.name[lang]}</h1>
           <p>{p.description[lang]}</p>
           <div class="actions">
             <a class="btn primary" href={p.action.url}>{p.action.label[lang]}<Icon name={desktop?'download':'open'} size={18}/></a>
@@ -66,7 +64,7 @@ const shots=p.images.map((caption,i)=>({ caption:caption[lang], url:'/images/'+p
       </div>
     </section>
     <section class="wrap install">
-      <img width="112" height="112" alt="" src={p.emblem ?? '/images/'+p.slug+'.webp'}/>
+      <img width="112" height="112" alt="" src={p.emblem}/>
       <div>
         <h2>{desktop?(ar?'التحميل والتثبيت':'Download and install'):(ar?'قبل بدء النقل':'Before transferring')}</h2>
         <p>{p.note[lang]}</p>

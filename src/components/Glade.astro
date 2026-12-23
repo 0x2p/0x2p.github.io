@@ -1,0 +1,8 @@
+---
+interface Props { entrance?: boolean }
+const { entrance = false } = Astro.props
+---
+<div class={entrance?'entry-valley':'landscape'} aria-hidden="true">
+  <img src="/images/glade-2560.webp" srcset="/images/glade-1152.webp 1152w, /images/glade-2560.webp 2560w" sizes="(max-width: 760px) 115vw, 85vw" loading={entrance?'lazy':'eager'} fetchpriority="high" alt="" width="2560" height="1440"/>
+  <canvas width="1024" height="576"></canvas>
+</div>

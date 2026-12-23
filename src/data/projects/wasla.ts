@@ -3,6 +3,9 @@ import { copy as t, type Project } from '../schema'
 const repo = 'https://github.com/0x2p/Wasla'
 export default {
   slug: 'wasla',
+  emblem: '/images/wasla.svg',
+  signature: '/images/wasla-name.webp',
+  color: '#df510b',
   name: t('وصلة', 'Wasla'),
   repo,
   accent: '#ffa568',

@@ -1,122 +1,92 @@
-// Coordinates are artwork pixels. The landscape wrapper crops and mirrors both layers together.
-const stars = [
-  [926,128,16],[445,183,12],[545,134,6],[631,86,5],[1103,87,6],
-  [1089,184,7],[842,180,6],[1206,111,4],[595,207,4],[1014,119,5],
-  [808,129,6],[1747,151,5],[198,185,4],[305,55,5],[458,75,5],
-  [736,121,5],[1020,238,6],[1690,345,5],[1451,232,5],[1784,284,5],
-  [1795,95,7],[630,174,4],[325,187,5],[526,218,4],[1165,273,5],
-  [1284,190,5],[1150,53,4],[1385,118,6],[1510,76,4],[1908,201,5]
+// Coordinates in the 1024 × 576 glade. The artwork and the animated layer crop together.
+const patches = [
+  [178,480,1.2],[242,430,1],[333,398,.87],[410,354,.68],[500,322,.65],
+  [605,351,.7],[724,394,.87],[805,441,1],[680,506,1.2],[556,510,1.12],[867,526,1.3]
 ]
-const village = [
-  [723,544],[747,544],[783,544],[807,587],[830,587],[849,582],[865,590],
-  [881,584],[899,591],[924,578],[923,590],[943,579],[949,591],[964,558],
-  [962,575],[980,577],[989,591],[995,573],[1012,580],[1030,576],
-  [1017,615],[1048,614],[1068,616],[1086,614],[1099,614]
-]
-const pulse = (a: number) => 0.5 + 0.5 * Math.sin(a)
+const pulse = (phase:number) => .5+.5*Math.sin(phase)
 
 export function animateNight(canvas: HTMLCanvasElement) {
   const ctx=canvas.getContext('2d')
   if(!ctx) return
-  ctx.setTransform(.5,0,0,.5,0,0)
-  function glow(color: string) {
-    const pad=document.createElement('canvas')
-    pad.width=pad.height=160
-    const c=pad.getContext('2d')!
-    const g=c.createRadialGradient(80,80,0,80,80,80)
-    g.addColorStop(0,color+'ff')
-    g.addColorStop(.35,color+'80')
-    g.addColorStop(1,color+'00')
-    c.fillStyle=g
-    c.fillRect(0,0,160,160)
-    return pad
+  const c=ctx
+  // Paint reusable soft light once. The three beams have independent cloud cover.
+  const haze=document.createElement('canvas')
+  haze.width=haze.height=128
+  const h=haze.getContext('2d')!
+  const g=h.createRadialGradient(64,64,0,64,64,64)
+  g.addColorStop(0,'#e5fbff')
+  g.addColorStop(.36,'#81dfff80')
+  g.addColorStop(1,'#47afff00')
+  h.fillStyle=g
+  h.fillRect(0,0,128,128)
+  function glow(x:number,y:number,w:number,r:number,power:number,angle=0) {
+    c.save()
+    c.globalAlpha=power
+    c.translate(x,y)
+    c.rotate(angle)
+    c.drawImage(haze,-w,-r,w*2,r*2)
+    c.restore()
   }
-  const warm=glow('#ff973e'),cool=glow('#9dbeff')
-  function light(src:HTMLCanvasElement,x:number,y:number,r:number,strength:number) {
-    ctx!.globalAlpha=strength
-    ctx!.drawImage(src,x-r,y-r,2*r,2*r)
-  }
-
-  // Wind bends each rising wisp. The stepped contours follow the pixel grid of the cabin.
-  function chimney(t:number) {
-    const c=ctx!
-    for(let i=0;i<108;i++){
-      const age=(i/108+t*.14)%1
-      const y=352-age*204
-      const phase=age*8.4-1.68+.48*Math.sin(t*.8-age*7)
-      const bend=(42*Math.sin(phase)+37)*Math.min(age*3,1)
-      const spread=age*32
-      const x=313+bend-age*age*117+spread*Math.sin(11*age-1.56*t)
-      const width=(4+age*19)*(1+.32*Math.sin(age*27-3.77*t))
-      const strength=Math.pow(1-age,1.24)*(.22+.27*pulse(age*30-4.2*t))
-      const left=Math.round((x-width)/4)*4
-      const top=Math.round(y/4)*4
-      const size=Math.round(width/2)*4
-      c.fillStyle='#b4b0ee'
-      c.globalAlpha=strength*.44
-      c.fillRect(left-4,top-4,size+8,8)
-      c.fillStyle='#e3d7ff'
-      c.globalAlpha=strength
-      c.fillRect(left,top,size,4)
-      c.globalAlpha=strength*.72
-      c.fillRect(Math.round((x+Math.sin(t*1.8-age*10)*spread*1.5)/4)*4,top,4,4)
-    }
-  }
-
+  const flowers=patches.flatMap(([x,y,scale],k)=>Array.from({length:7},(_,j)=>{
+    const phase=k*52+j*8.3
+    return {x:x+(j-3)*10,y:y+Math.sin(phase)*19,scale:scale*(.6+pulse(phase*4)*.55),phase}
+  }))
   function draw(t:number) {
-    const c=ctx!
-    c.clearRect(0,0,2002,786)
-    const moon=pulse(t*.81)
-    c.fillStyle='#33427e'
-    c.globalAlpha=.26*(1-moon)
-    c.beginPath()
-    c.arc(704,267,51,0,Math.PI*2)
-    c.fill()
-    c.globalCompositeOperation='lighter'
-    light(cool,704,267,125+moon*76,.12+.32*moon)
-    light(cool,704,267,67+moon*16,.25*moon)
-    for(const [i,[x,y,size]] of stars.entries()){
-      const w=pulse(t*(1.35+(i%7)*.37)+i*53)
-      light(cool,x,y,size*2.2,w*.44)
-      c.fillStyle='#eff6ff'
-      c.globalAlpha=.04+.94*w*w
-      const r=Math.round((1+w*size)/2)*2
-      c.fillRect(x-1,y-r,2,2*r)
-      c.fillRect(x-r,y-1,2*r,2)
-      c.fillRect(x-2,y-2,4,4)
+    c.clearRect(0,0,1024,576)
+    const day=pulse(t*.85)
+    c.fillStyle='#00132b'
+    c.globalAlpha=.05+.22*(1-day)
+    c.fillRect(0,0,1024,576)
+    c.globalCompositeOperation='screen'
+    glow(489,134,106,370,.03+.39*day,.408)
+    glow(470,403,240,104,.02+.26*day)
+    glow(753,148,29,325,.04+.4*pulse(t*1.2+1),.46)
+    glow(788,158,25,324,.04+.3*pulse(t*.97+3),.46)
+    glow(700,335,110,60,.2*pulse(t*1.2+1))
+    for(let i=0;i<92;i++){
+      const phase=i*18.473
+      const v=(t*(.034+.036*pulse(phase))+i*.618)%1
+      const x=106+((i*313)%810)+Math.sin(phase+t*.8)*14
+      const y=504-v*410
+      const alpha=Math.sin(v*Math.PI)*(.2+.8*pulse(t*1.72+phase))
+      const size=i%5===0?2.2:1.2
+      glow(x,y,size*6,size*6,.6*alpha)
+      c.globalAlpha=alpha
+      c.fillStyle='#e2fcff'
+      c.fillRect(x-size/2,y-size/2,size,size)
     }
     c.globalCompositeOperation='source-over'
-    for(const [i,[x,y]] of village.entries()){
-      const v=pulse(t*(1.05+(i%5)*.28)+i*14.5)
-      c.fillStyle='#151f60'
-      c.globalAlpha=(1-v)*.77
-      c.fillRect(x-5,y-4,10,8)
-      light(warm,x,y,9+v*10,.58*v)
-      c.fillStyle='#fff7be'
-      c.globalAlpha=v
-      c.fillRect(x-2,y-2,5,4)
-    }
-    for(const [x,y,r] of [[420,465,65],[282,554,45],[408,557,72],[516,555,30]]){
-      light(warm,x,y,r,.12+.26*pulse(t*1.75+x)+.08*pulse(t*4.6+y))
-    }
-    // Offset every trail and vary its trajectory on each pass.
-    for(let i=0;i<11;i++){
-      const cycle=t/(3.1+i*.32)+i*.618
-      const u=cycle%1
-      if(u>.32) continue
-      const p=u/.32
-      const seed=i*139+Math.floor(cycle)*71
-      const x=165+(seed%1040)-p*204
-      const y=18+(seed%95)+p*(88+seed%72)
-      const power=Math.sin(Math.PI*p)**2
-      for(let j=0;j<37;j++){
-        c.fillStyle=j<3?'#fffaf2':'#acd3ff'
-        c.globalAlpha=power*(1-j/37)**2
-        c.fillRect(Math.round(x+j*3),Math.round(y-j*3*(88+seed%72)/204),4,j<4?4:2)
+    // Anchored stems bend in a travelling breeze, with shorter flowers trailing the gust.
+    for(const {x,y,scale,phase} of flowers){
+      const wind=Math.sin(1.82*t-x*.022)+.35*Math.sin(3*t+phase)
+      const lean=wind*scale*5
+      const height=(21+Math.sin(phase)*4)*scale
+      c.save()
+      c.translate(x,y)
+      c.strokeStyle='#54b5a7'
+      c.lineWidth=scale*1.3
+      c.globalAlpha=.7
+      c.beginPath()
+      c.moveTo(0,0)
+      c.quadraticCurveTo(0,-height*.6,lean,-height)
+      c.stroke()
+      c.translate(lean,-height)
+      c.rotate(.22*wind)
+      c.scale(scale,scale)
+      c.globalAlpha=.85
+      for(let j=0;j<5;j++){
+        c.rotate(Math.PI*2/5)
+        c.fillStyle=j%2?'#84bfff':'#508fda'
+        c.fillRect(-1.7,-5.5,3.4,5)
+        c.fillStyle='#bef0ff'
+        c.fillRect(-1,-6,2,2.5)
       }
-      light(cool,x,y,17,.84*power)
+      c.fillStyle='#fffce3'
+      c.fillRect(-1.5,-1.5,3,3)
+      c.restore()
+      const spark=pulse(phase+t*1.5)**6
+      if(spark>.03) glow(x+lean,y-height,16,16,.56*spark)
     }
-    chimney(t)
   }
 
   let timer=0, visible=false

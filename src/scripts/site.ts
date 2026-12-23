@@ -213,7 +213,7 @@ document.addEventListener('input',event=>{
   }
 })
 
-// Sweep the night sky away in staggered, pixel-sized steps.
+// Sweep the entrance away in staggered, pixel-sized steps.
 function revealSite(gate: HTMLDialogElement) {
   const columns = Math.min(48, Math.ceil(innerWidth / 28))
   const frames = Array.from({length: 28}, (_, frame) => {
@@ -282,7 +282,7 @@ document.addEventListener('astro:page-load',()=>{
           {duration:560,delay:Math.min(order++,3)*85,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})
       }
     },{threshold:.07})
-    document.querySelectorAll('.detail .gallery,.detail .section-head,.detail article,.detail .change,.install,.detail-copy>p,.detail-copy .actions').forEach(el=>observer.observe(el))
+    document.querySelectorAll('.gallery,.section-head,article,.change,.card,.gallery-tabs button,.install,.detail-copy>p,.detail-copy .actions').forEach(el=>observer.observe(el))
     document.addEventListener('astro:before-swap',()=>observer.disconnect(),{once:true})
   }
   try { setLayout(localStorage.getItem('0x2p-layout') || 'grid') } catch {}

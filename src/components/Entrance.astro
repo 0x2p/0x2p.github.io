@@ -1,4 +1,5 @@
 ---
+import Glade from './Glade.astro'
 import Wordmark from './Wordmark.astro'
 import Icon from './Icon.astro'
 import '../styles/entrance.css'
@@ -10,18 +11,15 @@ const { ar, alternate } = Astro.props
     {Array.from({length:88},(_,i)=><i style={`left:${(i*31.41)%100}%;top:${(i*i*1.372)%96}%;--n:${i%7};animation-delay:-${i%31/7}s`}/>)}
     <b></b><b></b><b></b>
   </div>
-  <div class="entry-valley" aria-hidden="true">
-    <picture><img loading="lazy" src="/images/night.webp" alt="" width="2002" height="786"/></picture>
-    <canvas width="1001" height="393"></canvas>
-  </div>
+  <Glade entrance/>
   <div class="entry-menu">
     <span class="sr-only" tabindex="-1" autofocus>0x2p</span>
     <div class="entry-tune" aria-hidden="true">
       <span></span>
       <svg width="48" height="45" viewBox="0 0 16 15" fill="currentColor">
         <path d="M5 0h6v1h2v2h2v3h1v7h-1v1h-2V6h1V4h-2V2H4v2H2v2h1v8H1v-1H0V6h1V3h2V1h2Z"/>
-        <path fill="#ffe3a0" d="M3 7h2v8H3zM11 7h2v8h-2z"/>
-        <path fill="#a177ef" d="M1 8h2v5H1zM13 8h2v5h-2z"/>
+        <path fill="#d8fbff" d="M3 7h2v8H3zM11 7h2v8h-2z"/>
+        <path fill="#51aff7" d="M1 8h2v5H1zM13 8h2v5h-2z"/>
       </svg>
       <span></span>
     </div>

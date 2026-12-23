@@ -1,8 +1,8 @@
 /* Let the sky show through the controls, with a stronger tint over text on mobile. */
 header, .views {
-  --glass:linear-gradient(165deg,#c9bfff13,transparent 60%),#110f343d;
-  --rim:inset 0 1px 1px #e4daff30,inset 0 -1px 1px #b598ff14,0 6px 24px #02021d26;
-  --tint:linear-gradient(155deg,#b89aff42,#8a72ea28);
+  --glass:linear-gradient(165deg,#a6e2ff13,transparent 60%),#0d23343d;
+  --rim:inset 0 1px 1px #beeeff30,inset 0 -1px 1px #84d1ff14,0 6px 24px #02111d26;
+  --tint:linear-gradient(155deg,#86d2ff42,#63b4ea28);
 }
 nav, #play, .views, .level::before {
   background:var(--glass);
@@ -18,37 +18,37 @@ nav {
 }
 nav a {
   height:42px;gap:9px;padding-inline:19px;border-radius:100px;
-  justify-content:center;font-size:15px;font-weight:550;color:#d6d6ee;white-space:nowrap
+  justify-content:center;font-size:15px;font-weight:550;color:#bae3ee;white-space:nowrap
 }
-nav a svg,.language svg { color:#c8c6e4;transition:color .2s,transform .22s var(--ease) }
+nav a svg,.language svg { color:#acd7e4;transition:color .2s,transform .22s var(--ease) }
 nav a[aria-current],nav a:focus-visible { color:#fff }
-nav a[aria-current] svg,nav a:focus-visible svg { color:#cdb7ff;filter:drop-shadow(0 0 5px #ab8aff70) }
+nav a[aria-current] svg,nav a:focus-visible svg { color:#9fdfff;filter:drop-shadow(0 0 5px #78caff70) }
 .nav-track,.views [aria-pressed=true] {
   background:var(--tint);
-  box-shadow:inset 0 1px 1px #e4d4ff38,0 2px 12px #36258729;
-  border-radius:100px;color:#e4dbff
+  box-shadow:inset 0 1px 1px #b8ecff38,0 2px 12px #205b8729;
+  border-radius:100px;color:#bfefff
 }
 .nav-track {
   position:absolute;top:var(--pad);bottom:var(--pad);left:0;z-index:-1;pointer-events:none
 }
 .nav-track::after {
   content:"";position:absolute;bottom:0;left:50%;translate:-50%;width:28px;height:2px;
-  background:linear-gradient(90deg,transparent,#cfb5ff 28% 72%,transparent);
-  box-shadow:0 -2px 10px #ae80ff91;border-radius:100%
+  background:linear-gradient(90deg,transparent,#9ddeff 28% 72%,transparent);
+  box-shadow:0 -2px 10px #6fc6ff91;border-radius:100%
 }
 .nav-track.ready { transition:transform .28s var(--ease),width .28s var(--ease) }
 .controls { gap:18px }
 .language { font-weight:600;gap:7px;height:44px;font-size:15px;direction:ltr;border-radius:22px }
-.music { position:relative;color:#dacaff }
-#play { width:46px;height:46px;color:#ded2ff }
+.music { position:relative;color:#b0e7ff }
+#play { width:46px;height:46px;color:#b7ebff }
 #play {
-  background:radial-gradient(ellipse at 50% 38%,#c2a7ff1a,transparent 76%),#b6a0ff0a;
-  box-shadow:inset 0 1px 2px #f3eaff26,inset 0 0 12px #b89fff12,0 0 22px #9171ff0e;
+  background:radial-gradient(ellipse at 50% 38%,#91d7ff1a,transparent 76%),#8bd4ff0a;
+  box-shadow:inset 0 1px 2px #ccf6ff26,inset 0 0 12px #8ad4ff12,0 0 22px #62bfff0e;
 }
 #play svg { width:23px;height:23px }
-#play.playing { background-color:#a180ff17;box-shadow:inset 0 1px 2px #f3eaff33,0 0 18px #af87ff26 }
-.equalizer { display:flex;align-items:center;gap:3px;height:22px;filter:drop-shadow(0 0 4px #b496ff63) }
-.equalizer i { width:3px;height:12px;border-radius:4px;background:var(--lavender);animation:wave .58s ease-in-out alternate infinite }
+#play.playing { background-color:#6fc6ff17;box-shadow:inset 0 1px 2px #ccf6ff33,0 0 18px #75c9ff26 }
+.equalizer { display:flex;align-items:center;gap:3px;height:22px;filter:drop-shadow(0 0 4px #83d0ff63) }
+.equalizer i { width:3px;height:12px;border-radius:4px;background:var(--ice);animation:wave .58s ease-in-out alternate infinite }
 .equalizer i:nth-child(2){height:21px;animation-delay:-.42s}
 .equalizer i:nth-child(3){height:16px;animation-delay:-.21s}
 .equalizer i:nth-child(4){height:8px;animation-delay:-.32s}
@@ -60,28 +60,28 @@ nav a[aria-current] svg,nav a:focus-visible svg { color:#cdb7ff;filter:drop-shad
   transition:opacity .18s,transform .22s var(--ease)
 }
 html[dir=ltr] .level { right:0;left:auto;transform-origin:82% top }
-.level::before { content:"";position:absolute;inset:8px 0 0;z-index:-1;background-color:#0d0b32a1 }
+.level::before { content:"";position:absolute;inset:8px 0 0;z-index:-1;background-color:#0a2032a1 }
 #volume {
   display:block;width:156px;margin:0;padding:0;height:50px;appearance:none;
   touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
-  background:transparent;border-radius:30px;accent-color:var(--lavender)
+  background:transparent;border-radius:30px;accent-color:var(--ice)
 }
 #volume:active { cursor:grabbing }
-#volume::-webkit-slider-runnable-track { height:6px;border-radius:5px;background:linear-gradient(90deg,#c1a7ff var(--level,12%),#ccc2ff40 var(--level,12%)) }
-#volume::-webkit-slider-thumb { appearance:none;width:20px;height:20px;background:#efe8ff;border-radius:50%;margin-top:-7px;box-shadow:0 0 0 4px #bca5ff21,0 0 12px #bca5ff91;transition:transform .16s var(--ease) }
+#volume::-webkit-slider-runnable-track { height:6px;border-radius:5px;background:linear-gradient(90deg,#91d7ff var(--level,12%),#a9e4ff40 var(--level,12%)) }
+#volume::-webkit-slider-thumb { appearance:none;width:20px;height:20px;background:#caf5ff;border-radius:50%;margin-top:-7px;box-shadow:0 0 0 4px #90d7ff21,0 0 12px #90d7ff91;transition:transform .16s var(--ease) }
 #volume:active::-webkit-slider-thumb { transform:scale(1.15) }
-#volume::-moz-range-thumb { width:20px;height:20px;border:0;background:#efe8ff;border-radius:50% }
-#volume::-moz-range-track { height:6px;background:#ccc2ff40;border-radius:6px }
-#volume::-moz-range-progress { height:6px;background:#c1a7ff;border-radius:6px }
+#volume::-moz-range-thumb { width:20px;height:20px;border:0;background:#caf5ff;border-radius:50% }
+#volume::-moz-range-track { height:6px;background:#a9e4ff40;border-radius:6px }
+#volume::-moz-range-progress { height:6px;background:#91d7ff;border-radius:6px }
 .music:not(.dismissed):is(:has(:focus-visible),.expanded) .level,
 .music:has(#volume:focus) .level { opacity:1;transform:none;pointer-events:auto }
 .views { padding:4px;gap:2px }
-.views button { color:#babbd7;width:40px;height:34px;border-radius:30px }
+.views button { color:#a2cad7;width:40px;height:34px;border-radius:30px }
 @media (hover:hover) {
   .music:not(.dismissed):hover .level { opacity:1;transform:none;pointer-events:auto }
-  #play:hover { background-color:#ba9fff1a;color:white }
+  #play:hover { background-color:#8ad4ff1a;color:white }
   nav a:hover,.language:hover { color:white }
-  nav a:hover svg,.language:hover svg { color:#e1d3ff;transform:translateY(-1px) }
+  nav a:hover svg,.language:hover svg { color:#b8ebff;transform:translateY(-1px) }
 }
 @media(max-width:1100px) {
   nav a { padding-inline:13px }
@@ -105,9 +105,9 @@ html[dir=ltr] .level { right:0;left:auto;transform-origin:82% top }
   .dock {
     position:fixed;bottom:var(--dock-offset);left:50%;transform:translateX(-50%);
     width:min(88vw,406px);display:flex;align-items:center;padding:6px;
-    border-radius:100px;background:linear-gradient(155deg,#e5ddff21,#b6aaff09),#12132f66;
+    border-radius:100px;background:linear-gradient(155deg,#c0f0ff21,#94d9ff09),#10222f66;
     transition:transform .32s cubic-bezier(.2,.75,.25,1),opacity .22s ease-out;
-    box-shadow:inset 0 0 0 1px #dfd9ff30,inset 0 2px 2px #f6f2ff18,0 6px 26px #02021d47;
+    box-shadow:inset 0 0 0 1px #bdeeff30,inset 0 2px 2px #d3f9ff18,0 6px 26px #02111d47;
     -webkit-backdrop-filter:blur(16px) saturate(1.25);
     backdrop-filter:blur(16px) saturate(1.25)
   }
@@ -125,19 +125,19 @@ html[dir=ltr] .level { right:0;left:auto;transform-origin:82% top }
   .dock nav a,.dock .music { flex:1 }
   .dock nav a,.dock #play { min-width:0;height:48px;padding:0;width:100% }
   .dock nav a span { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%) }
-  .dock nav svg,.dock #play svg { width:24px;height:24px;stroke-width:1.95;color:#faf8ff;filter:drop-shadow(0 1px 3px #08042091) }
-  .dock nav a[aria-current] svg { color:#fff;filter:drop-shadow(0 1px 6px #ddd0ff40) }
+  .dock nav svg,.dock #play svg { width:24px;height:24px;stroke-width:1.95;color:#d8fcff;filter:drop-shadow(0 1px 3px #03132091) }
+  .dock nav a[aria-current] svg { color:#fff;filter:drop-shadow(0 1px 6px #b5eaff40) }
   .dock nav a[aria-current] .cabin { fill:currentColor }
-  .dock .nav-track { background:linear-gradient(135deg,#d7cbff42,#fff2);box-shadow:inset 0 1px 1px #fcfaff20 }
+  .dock .nav-track { background:linear-gradient(135deg,#b1e8ff42,#fff2);box-shadow:inset 0 1px 1px #dafdff20 }
   .dock .nav-track::after { display:none }
   .dock .level {
     top:auto;bottom:100%;padding:0 20px 14px;transform:translateY(4px) scale(.96);
     transform-origin:25% bottom
   }
   html[dir=ltr] .dock .level { transform-origin:75% bottom }
-  .dock .level::before { inset:0 0 14px;background-color:#161535bd }
+  .dock .level::before { inset:0 0 14px;background-color:#122735bd }
   .dock #audio-status:not(:empty) { top:auto;bottom:calc(100% + 64px) }
-  .dock .equalizer i { background:#cebaff }
+  .dock .equalizer i { background:#a2e0ff }
   .language { font-size:15px;gap:6px }
 }
 @media(max-height:480px) and (orientation:landscape) {

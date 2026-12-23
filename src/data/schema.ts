@@ -4,7 +4,9 @@ type Text = ReturnType<typeof copy>
 export const profile = 'https://github.com/0x2p'
 export interface Project {
   slug: string
-  emblem?: string
+  emblem: string
+  signature: string
+  color: string
   name: Text
   repo: string
   accent: string

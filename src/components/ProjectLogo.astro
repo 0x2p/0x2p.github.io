@@ -1,0 +1,11 @@
+---
+import type { Project } from '../data/projects'
+interface Props { project: Project }
+const { project } = Astro.props
+---
+<div class="brand-art" aria-hidden="true">
+  <div class="orbits">
+    <i></i><i></i><i></i>
+  </div>
+  <img class="signature" src={project.signature} alt="" width="663" height="256" />
+</div>

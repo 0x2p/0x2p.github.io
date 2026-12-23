@@ -1,15 +1,65 @@
 .detail{background:none;--edge:color-mix(in srgb,var(--accent) 22%,var(--ground));--wash:color-mix(in srgb,var(--accent) 10%,var(--ground))}
-.product-hero{position:relative;isolation:isolate;background:var(--ground);padding-bottom:36px}
-.product-art{position:absolute;inset-block:0;inset-inline-end:0;width:59%;overflow:hidden;z-index:-1;mask-image:linear-gradient(transparent,#000 14%,#000 78%,transparent)}
-.product-art img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.product-art:after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 52%,var(--ground) 94%)}
-html[dir=ltr] .product-art:after{transform:scaleX(-1)}
-.product-art i{position:absolute;display:block;width:80px;height:2px;opacity:0;background:linear-gradient(90deg,white,transparent);animation:comet var(--flight) linear var(--offset) infinite}
-@keyframes comet{0%{opacity:0;transform:rotate(-32deg)}8%{opacity:.9}25%,100%{opacity:0;transform:translate(-180px,112px) rotate(-32deg)}}
-.detail .overview{display:block;margin:0;width:44%}
-.detail-copy h1 small{font-size:.34em;color:var(--accent);font-weight:500}
-.detail-copy h1{margin-block:10px 14px}
-.detail .back{margin:18px 0 42px}
+.cover,.product-hero {
+  background:
+    radial-gradient(ellipse at 17% 0%,#ffffff25,transparent 50%),
+    radial-gradient(ellipse at 89% 112%,#240f464a,transparent 60%),var(--brand);
+}
+.brand-art { position:relative;display:grid;place-items:center;isolation:isolate;direction:ltr }
+.cover .brand-art {height:100%}
+.brand-art .signature {
+  width:45%;height:48%;object-fit:contain;
+  filter:brightness(0) invert(1) drop-shadow(0 3px 9px #10052c25);
+  transition:transform .45s var(--ease)
+}
+.orbits { position:absolute;inset:0;z-index:-1;pointer-events:none }
+.orbits i {
+  position:absolute;left:50%;top:50%;width:84%;height:118%;translate:-50% -50%;
+  border:1px solid #ffffff2b;border-radius:50%;rotate:-13deg;
+  box-shadow:inset 0 3px 40px #ffffff09
+}
+.orbits i:nth-child(2) {width:72%;height:105%;rotate:-17deg}
+.orbits i:nth-child(3) {width:105%;height:135%;rotate:-10deg}
+.orbits i::after,.orbits i::before {
+  content:'';position:absolute;left:0;top:50%;translate:-50% -50%;
+  width:7px;aspect-ratio:1;border-radius:50%;background:white;
+  box-shadow:0 0 14px 3px #fff9;animation:glitter 3s ease-in-out infinite alternate
+}
+.orbits i::after {left:100%;width:4px;animation-delay:-2s}
+.orbits i:nth-child(2)::before,.orbits i:nth-child(3)::after {width:4px;animation-delay:-1s}
+.cards:not(.rows) .card h3:lang(ar) {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(hover:hover){
+  .card:hover .signature { transform:scale(1.055) }
+  .card:hover .orbits { transform:rotate(5deg) scale(1.05) }
+  .detail article:hover svg {transform:translateY(-4px) rotate(-6deg)}
+}
+.orbits,.detail article svg {transition:transform .45s var(--ease)}
+.product-hero {
+  position:relative;isolation:isolate;overflow:hidden;text-align:center;
+  background:
+    linear-gradient(180deg,var(--ground),transparent 36%,#030e1b88 62%,var(--ground)),
+    radial-gradient(ellipse at 50% 48%,var(--brand) 5%,color-mix(in srgb,var(--brand) 60%,var(--ground)) 60%,var(--ground));
+  padding-bottom:32px
+}
+.product-hero .brand-art {position:static;height:clamp(90px,9.5vw,152px);margin-bottom:24px}
+.product-hero .orbits {mask-image:linear-gradient(transparent 3%,black 34%,transparent 86%)}
+.product-hero .orbits i {height:89%;width:88%}
+.product-hero .orbits i:nth-child(2){width:115%;height:114%}
+.product-hero .orbits i:nth-child(3){width:72%;height:72%}
+.product-hero .signature {position:absolute;width:min(63vw,360px);height:clamp(90px,9.5vw,152px)}
+.product-hero .wrap {text-align:start}
+.detail .overview {display:block;margin:auto;width:min(100%,670px);text-align:center}
+.detail-copy .meta,.detail-copy .actions {justify-content:center}
+.detail-copy .meta,.detail-copy .meta svg,.detail-copy>p {color:white}
+.detail-copy .meta {margin-bottom:12px}
+.detail-copy>p {text-wrap:balance;text-shadow:0 1px 6px #0005}
+.detail .back {margin:18px 0;color:#ecf6ff}
+.detail .install img {border-radius:24%}
+@media(prefers-reduced-motion:no-preference){
+  .product-hero .signature {animation:brand-in .5s var(--ease) backwards}
+  .product-hero .orbits {animation:drift 15s ease-in-out infinite alternate}
+}
+@keyframes brand-in {from {opacity:0;transform:translateY(10px) scale(.94)}}
+@keyframes drift {from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .jump{display:inline-flex;margin-top:26px;gap:9px;font-size:15px;color:var(--muted);height:36px}
 .jump:hover,.detail .back:hover{color:var(--accent)}
 .tour .gallery{display:grid;grid-template-columns:minmax(0,1fr) 28%;align-items:center;gap:24px}
@@ -32,25 +82,23 @@ html[dir=ltr] .product-art:after{transform:scaleX(-1)}
 .install a{flex-shrink:0}
 .detail .changes{position:relative;padding-inline-start:28px}
 .detail .changes:before{content:'';position:absolute;inset-inline-start:5px;top:30px;bottom:30px;width:1px;background:var(--edge)}
-.detail .change{position:relative;border:0;background:#1011268c;border-radius:15px;margin-bottom:12px;padding:24px}
+.detail .change{position:relative;border:0;background:#0a1d308c;border-radius:15px;margin-bottom:12px;padding:24px}
 .detail .change:before{content:'';position:absolute;inset-inline-start:-28px;top:30px;height:11px;width:11px;background:var(--accent);box-shadow:0 0 15px var(--accent)}
 .detail .change:hover{background:var(--wash)}
 .detail .change strong{font-weight:700}
 @media(max-width:1000px){
- .product-art{width:56%}
- .detail .overview{width:49%}
  .tour .gallery{gap:15px}
  .detail article{padding:20px}
  .install{gap:18px;padding:24px}
  .install img{width:76px;height:auto}
 }
 @media(max-width:760px){
- .product-hero{display:flex;flex-direction:column-reverse;padding:0}
- .product-art{position:relative;width:100%;height:clamp(180px,52vw,310px);mask-image:linear-gradient(transparent,#000 13%,#000 77%,transparent)}
- .product-art:after{display:none}
- .detail .overview{width:100%}
- .detail .back{margin:10px 0 19px}
- .detail-copy h1{font-size:46px}
+ .detail .back{margin:7px 0 22px}
+ .product-hero .orbits i {width:144%;height:60%;top:35%}
+ .product-hero .orbits i:nth-child(2) {width:178%;height:79%}
+ .product-hero .orbits i:nth-child(3) {width:116%;height:45%}
+ .product-hero .signature {width:min(65vw,275px)}
+ .product-hero {padding-bottom:12px}
  .jump{margin:12px 0 4px}
  .tour .gallery{grid-template-columns:1fr}
  .tour .gallery-tabs{flex-direction:row;gap:10px}
