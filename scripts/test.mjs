@@ -47,6 +47,8 @@ try {
     for (const width of [320,360,390,600,760,768,820,900,1024,1280,1440,1920]) {
       await page.setViewportSize({width,height:900})
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+      const logo=await page.evaluate(()=>document.querySelector('.product-hero .signature')?.getBoundingClientRect().toJSON())
+      if(logo) assert.ok(Math.abs(logo.x+logo.width/2-width/2)<1,route+' logo at '+width)
       if(overflow>0)failures.push([route,width,overflow])
     }
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})

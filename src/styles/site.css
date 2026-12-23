@@ -179,7 +179,7 @@ article h3 { font-size:22px;margin-top:12px }
   .card-copy { padding:16px }
   .card h3 small { font-size:14px }
   .overview { grid-template-columns:1fr;margin:0;gap:42px }
-  .detail-copy { max-width:640px }
+  .detail-copy { max-width:640px;margin-inline:auto }
   .features>div:last-child { gap:18px }
   .intro { width:45% }
   .actions { gap:10px }

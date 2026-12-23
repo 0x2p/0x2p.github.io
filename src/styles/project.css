@@ -45,7 +45,7 @@
 .product-hero .orbits i {height:89%;width:88%}
 .product-hero .orbits i:nth-child(2){width:115%;height:114%}
 .product-hero .orbits i:nth-child(3){width:72%;height:72%}
-.product-hero .signature {position:absolute;width:min(63vw,360px);height:clamp(90px,9.5vw,152px)}
+.product-hero .signature {width:min(63vw,360px);height:100%;margin-inline:auto}
 .product-hero .wrap {text-align:start}
 .detail .overview {display:block;margin:auto;width:min(100%,670px);text-align:center}
 .detail-copy .meta,.detail-copy .actions {justify-content:center}
