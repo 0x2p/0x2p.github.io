@@ -5,16 +5,93 @@ const input = (id: string) => select<HTMLInputElement>(id)!
 const audio = () => select<HTMLAudioElement>('#audio')!
 const arabic = () => document.documentElement.lang === 'ar'
 
+const initialVolume=.12
+let level=initialVolume
+let mixer: { context:AudioContext; gain:GainNode } | undefined
+let nativeVolume=true
+
+function setVolume(track: HTMLAudioElement, value:number) {
+  level=value
+  if (nativeVolume) {
+    try {
+      track.volume=value
+      nativeVolume=Math.abs(track.volume-value)<.001
+    } catch { nativeVolume=false }
+  }
+  // Some mobile browsers leave element volume fixed at 1. Use a gain
+  // node in that case, created only from a user gesture.
+  if(mixer) {
+    const {gain,context}=mixer
+    gain.gain.setTargetAtTime(value,context.currentTime,.012)
+  }
+}
+
+function enableMixer(track:HTMLAudioElement) {
+  if(nativeVolume) return
+  if(!mixer && window.AudioContext) {
+    const context=new AudioContext()
+    const gain=context.createGain()
+    gain.gain.value=level
+    context.createMediaElementSource(track).connect(gain).connect(context.destination)
+    mixer={context,gain}
+  }
+  if(!mixer) throw new Error('Volume control unavailable')
+  if(mixer.context.state!=='running') void mixer.context.resume()
+}
+
 function updatePlayer() {
   const track = audio()
-  const active = !track.paused && !track.muted && track.volume>0
+  const active = !track.paused && !track.muted && level>0
   const label = arabic() ? (active?'كتم الموسيقى':'تشغيل الموسيقى') : (active?'Mute music':'Play music')
   const play = button('#play')
   play.setAttribute('aria-label',label)
   play.title = label
   play.classList.toggle('playing',active)
-  input('#volume').value = String(track.volume)
-  input('#volume').style.setProperty('--level', track.volume*100+'%')
+  input('#volume').value = String(level)
+  input('#volume').style.setProperty('--level', level*100+'%')
+}
+
+function autoHideDock(signal:AbortSignal) {
+  const dock=select('.dock')!
+  const music=select('.music')!
+  const mobile=matchMedia('(max-width:1024px), (max-width:1380px) and (any-pointer:coarse)')
+  let anchor=window.scrollY
+  let followingLink=false
+  let timer=0
+
+  function show(){
+    dock.classList.remove('is-hidden')
+    anchor=window.scrollY
+  }
+  function release(){ followingLink=false }
+  function holdUntilSettled(){
+    followingLink=true
+    clearTimeout(timer)
+    timer=window.setTimeout(release,180)
+  }
+  function onScroll(){
+    if(!mobile.matches) return
+    if(followingLink) { holdUntilSettled(); show(); return }
+    // Clamp elastic scrolling at either edge on touch screens.
+    const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight))
+    if(y<36 || dock.querySelector(':focus-visible') || music.matches('.expanded') || input('#volume').matches(':active')){
+      show()
+      return
+    }
+    const delta=y-anchor
+    if(delta>=16 || delta<=-5){
+      dock.classList.toggle('is-hidden',delta>0)
+      anchor=y
+    }
+  }
+  dock.addEventListener('focusin',show)
+  dock.querySelector('nav')!.addEventListener('click',holdUntilSettled)
+  mobile.addEventListener('change',show,{signal})
+  window.addEventListener('scroll',onScroll,{passive:true,signal})
+  for(const event of ['pointerdown','wheel','keydown']) {
+    window.addEventListener(event,release,{passive:true,signal})
+  }
+  signal.addEventListener('abort',()=>clearTimeout(timer))
 }
 
 function navigation() {
@@ -40,6 +117,7 @@ function navigation() {
   }
   const controller=new AbortController()
   const {signal}=controller
+  autoHideDock(signal)
   if(sections.every(Boolean)) {
     window.addEventListener('scroll',updateSection,{passive:true,signal})
     window.addEventListener('resize',updateSection,{signal})
@@ -85,8 +163,11 @@ document.addEventListener('click',event=>{
     const track = audio()
     const status = select('#audio-status')!
     status.textContent=''
-    if (track.volume===0) { track.volume=.12; track.muted=false }
+    if (level===0) { setVolume(track,initialVolume); track.muted=false }
     else track.muted=track.paused ? false : !track.muted
+    try { enableMixer(track) } catch {
+      status.textContent=arabic()?'استخدم أزرار صوت الجهاز':'Use device volume controls'
+    }
     if (track.paused) track.play().catch(()=>{status.textContent=arabic()?'تعذر تشغيل الموسيقى':'Could not play music'})
     updatePlayer()
   }
@@ -124,7 +205,12 @@ document.addEventListener('keydown',event=>{
 })
 document.addEventListener('input',event=>{
   const el=event.target as HTMLInputElement
-  if(el.id==='volume') { audio().volume=el.valueAsNumber; audio().muted=false }
+  if(el.id==='volume') {
+    const track=audio()
+    setVolume(track,el.valueAsNumber)
+    track.muted=false
+    updatePlayer()
+  }
 })
 
 // Sweep the night sky away in staggered, pixel-sized steps.
@@ -173,7 +259,9 @@ document.addEventListener('astro:page-load',()=>{
   const track=audio()
   if(!initialized.has(track)){
     initialized.add(track)
-    track.volume=0.12
+    mixer=undefined
+    nativeVolume=true
+    setVolume(track,initialVolume)
     for (const event of ['play','pause','volumechange']) track.addEventListener(event,updatePlayer)
   }
   updatePlayer()

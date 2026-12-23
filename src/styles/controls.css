@@ -55,18 +55,24 @@ nav a[aria-current] svg,nav a:focus-visible svg { color:#cdb7ff;filter:drop-shad
 #play.playing svg,#play:not(.playing) .equalizer { display:none }
 @keyframes wave {to{transform:scaleY(.38)}}
 .level {
-  position:absolute;top:100%;left:0;padding-top:8px;opacity:0;pointer-events:none;
+  position:absolute;top:100%;left:0;padding:8px 20px 0;opacity:0;pointer-events:none;isolation:isolate;
   transform:translateY(-4px) scale(.96);transform-origin:18% top;
   transition:opacity .18s,transform .22s var(--ease)
 }
 html[dir=ltr] .level { right:0;left:auto;transform-origin:82% top }
 .level::before { content:"";position:absolute;inset:8px 0 0;z-index:-1;background-color:#0d0b32a1 }
 #volume {
-  display:block;width:148px;margin:0;padding:0 18px;height:44px;appearance:none;
+  display:block;width:156px;margin:0;padding:0;height:50px;appearance:none;
+  touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
   background:transparent;border-radius:30px;accent-color:var(--lavender)
 }
-#volume::-webkit-slider-runnable-track { height:5px;border-radius:5px;background:linear-gradient(90deg,#c1a7ff var(--level,12%),#ccc2ff40 var(--level,12%)) }
-#volume::-webkit-slider-thumb { appearance:none;width:14px;height:14px;background:#e5dbff;border-radius:50%;margin-top:-4.5px;box-shadow:0 0 10px #bca5ff91 }
+#volume:active { cursor:grabbing }
+#volume::-webkit-slider-runnable-track { height:6px;border-radius:5px;background:linear-gradient(90deg,#c1a7ff var(--level,12%),#ccc2ff40 var(--level,12%)) }
+#volume::-webkit-slider-thumb { appearance:none;width:20px;height:20px;background:#efe8ff;border-radius:50%;margin-top:-7px;box-shadow:0 0 0 4px #bca5ff21,0 0 12px #bca5ff91;transition:transform .16s var(--ease) }
+#volume:active::-webkit-slider-thumb { transform:scale(1.15) }
+#volume::-moz-range-thumb { width:20px;height:20px;border:0;background:#efe8ff;border-radius:50% }
+#volume::-moz-range-track { height:6px;background:#ccc2ff40;border-radius:6px }
+#volume::-moz-range-progress { height:6px;background:#c1a7ff;border-radius:6px }
 .music:not(.dismissed):is(:has(:focus-visible),.expanded) .level,
 .music:has(#volume:focus) .level { opacity:1;transform:none;pointer-events:auto }
 .views { padding:4px;gap:2px }
@@ -99,11 +105,18 @@ html[dir=ltr] .level { right:0;left:auto;transform-origin:82% top }
   .dock {
     position:fixed;bottom:var(--dock-offset);left:50%;transform:translateX(-50%);
     width:min(88vw,406px);display:flex;align-items:center;padding:6px;
-    border-radius:100px;background:linear-gradient(150deg,#bbb5ff1c,#9093eb09),#0c0d2dc4;
+    border-radius:100px;background:linear-gradient(155deg,#e5ddff21,#b6aaff09),#12132f66;
+    transition:transform .32s cubic-bezier(.2,.75,.25,1),opacity .22s ease-out;
     box-shadow:inset 0 0 0 1px #dfd9ff30,inset 0 2px 2px #f6f2ff18,0 6px 26px #02021d47;
-    -webkit-backdrop-filter:blur(22px) saturate(1.55);
-    backdrop-filter:blur(22px) saturate(1.55)
+    -webkit-backdrop-filter:blur(16px) saturate(1.25);
+    backdrop-filter:blur(16px) saturate(1.25)
   }
+  .dock.is-hidden {
+    transform:translate(-50%,calc(100% + var(--dock-offset) + 12px));
+    opacity:0;pointer-events:none
+  }
+  .dock.is-hidden .level { pointer-events:none }
+  .dock:focus-within:has(:focus-visible) { transition:none }
   .dock nav,.dock #play {
     left:auto;translate:none;padding:0;gap:0;background:none;box-shadow:none;
     -webkit-backdrop-filter:none;backdrop-filter:none
@@ -112,17 +125,17 @@ html[dir=ltr] .level { right:0;left:auto;transform-origin:82% top }
   .dock nav a,.dock .music { flex:1 }
   .dock nav a,.dock #play { min-width:0;height:48px;padding:0;width:100% }
   .dock nav a span { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%) }
-  .dock nav svg,.dock #play svg { width:24px;height:24px;stroke-width:1.95;color:#f0efff }
+  .dock nav svg,.dock #play svg { width:24px;height:24px;stroke-width:1.95;color:#faf8ff;filter:drop-shadow(0 1px 3px #08042091) }
   .dock nav a[aria-current] svg { color:#fff;filter:drop-shadow(0 1px 6px #ddd0ff40) }
   .dock nav a[aria-current] .cabin { fill:currentColor }
   .dock .nav-track { background:linear-gradient(135deg,#d7cbff42,#fff2);box-shadow:inset 0 1px 1px #fcfaff20 }
   .dock .nav-track::after { display:none }
   .dock .level {
-    top:auto;bottom:100%;padding:0 0 14px;transform:translateY(4px) scale(.96);
+    top:auto;bottom:100%;padding:0 20px 14px;transform:translateY(4px) scale(.96);
     transform-origin:25% bottom
   }
   html[dir=ltr] .dock .level { transform-origin:75% bottom }
-  .dock .level::before { inset:0 0 14px;background-color:#161535ed }
+  .dock .level::before { inset:0 0 14px;background-color:#161535bd }
   .dock #audio-status:not(:empty) { top:auto;bottom:calc(100% + 64px) }
   .dock .equalizer i { background:#cebaff }
   .language { font-size:15px;gap:6px }
