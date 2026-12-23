@@ -43,7 +43,7 @@ button:active,.btn:active { transform:scale(.96) }
 .wrap { width:min(1140px,86%); margin-inline:auto }
 .sr-only,.skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .skip:focus { position:fixed; top:12px;inset-inline-start:16px;padding:10px;background:#101126;z-index:100 }
-.pan-tip, [hidden], #menu, #play:not(.playing) .pause, #play.playing .play, #menu[aria-expanded=false] .close, #menu[aria-expanded=true] .menu { display:none }
+.pan-tip, [hidden] { display:none }
 header { height:var(--head); position:relative; z-index:3; justify-content:space-between }
 .brand { gap:10px }
 .brand .wordmark { width:83px }

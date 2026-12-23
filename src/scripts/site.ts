@@ -17,12 +17,6 @@ function updatePlayer() {
   input('#volume').style.setProperty('--level', track.volume*100+'%')
 }
 
-function menu(open:boolean) {
-  button('#menu').setAttribute('aria-expanded',String(open))
-  select('nav')!.classList.toggle('visible',open)
-  if(open)select('nav [aria-current]')?.focus({preventScroll:true})
-}
-
 function navigation() {
   const nav=select('nav')!
   const marker=select('.nav-track')!
@@ -36,7 +30,7 @@ function navigation() {
   const sections=links.slice(1).map(link=>document.getElementById(link.hash.slice(1)))
   function updateSection(){
     const last=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2
-    const next=last || sections[1]!.getBoundingClientRect().top<innerHeight*.4
+    const next=window.scrollY<12 ? links[0] : last || sections[1]!.getBoundingClientRect().top<innerHeight*.4
       ? links[2] : sections[0]!.getBoundingClientRect().top<innerHeight*.4 ? links[1] : links[0]
     if(current===next)return
     current.removeAttribute('aria-current')
@@ -48,6 +42,7 @@ function navigation() {
   const {signal}=controller
   if(sections.every(Boolean)) {
     window.addEventListener('scroll',updateSection,{passive:true,signal})
+    window.addEventListener('resize',updateSection,{signal})
     updateSection()
   }
   const music=select('.music')!
@@ -83,8 +78,6 @@ function setLayout(mode: string) {
 
 document.addEventListener('click',event=>{
   const target = event.target as Element
-  if(target.closest('#menu'))menu(button('#menu').ariaExpanded!=='true')
-  else menu(false)
   if(target.closest('#play')){
     const music=select('.music')!
     music.classList.remove('dismissed')
@@ -127,10 +120,6 @@ document.addEventListener('keydown',event=>{
     if(document.activeElement===input('#volume'))button('#play').focus()
     music.classList.remove('expanded')
     music.classList.add('dismissed')
-  }
-  if(event.key==='Escape' && button('#menu').ariaExpanded==='true'){
-    menu(false)
-    button('#menu').focus()
   }
 })
 document.addEventListener('input',event=>{

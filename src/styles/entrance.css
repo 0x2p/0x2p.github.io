@@ -32,6 +32,17 @@
 #entrance .entry-actions .btn { min-width:224px;height:62px;font-size:22px;animation:arrive .56s .16s var(--ease) backwards }
 #entrance .entry-actions .btn:last-child { animation-delay:.23s }
 #entrance .entry-actions .btn:last-child svg { color:#cebcff }
+/* Keep Arabic shaping and word boundaries independent of the display face. */
+html[lang=ar] #entrance .entry-actions .btn,
+#entrance .entry-language:lang(ar) {
+  font-family:'Vazirmatn Variable',sans-serif;
+  font-weight:650;
+  font-size:18px;
+  line-height:1.55;
+  letter-spacing:normal;
+  word-spacing:.08em;
+  font-synthesis:none
+}
 html[lang=en] #entrance .entry-actions .btn {min-width:255px;font-size:17px;font-weight:500}
 #entrance .sr-only:focus { outline:none }
 @keyframes levels { from{transform:scaleY(.5)} 55%{transform:scaleY(1.1)} to{transform:scaleY(.78)} }

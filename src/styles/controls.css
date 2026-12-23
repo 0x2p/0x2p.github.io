@@ -4,7 +4,7 @@ header, .views {
   --rim:inset 0 1px 1px #e4daff30,inset 0 -1px 1px #b598ff14,0 6px 24px #02021d26;
   --tint:linear-gradient(155deg,#b89aff42,#8a72ea28);
 }
-nav, #play, .views, .level::before, #menu {
+nav, #play, .views, .level::before {
   background:var(--glass);
   box-shadow:var(--rim);
   border-radius:100px;
@@ -40,7 +40,7 @@ nav a[aria-current] svg,nav a:focus-visible svg { color:#cdb7ff;filter:drop-shad
 .controls { gap:18px }
 .language { font-weight:600;gap:7px;height:44px;font-size:15px;direction:ltr;border-radius:22px }
 .music { position:relative;color:#dacaff }
-#play,#menu { width:46px;height:46px;color:#ded2ff }
+#play { width:46px;height:46px;color:#ded2ff }
 #play {
   background:radial-gradient(ellipse at 50% 38%,#c2a7ff1a,transparent 76%),#b6a0ff0a;
   box-shadow:inset 0 1px 2px #f3eaff26,inset 0 0 12px #b89fff12,0 0 22px #9171ff0e;
@@ -73,7 +73,7 @@ html[dir=ltr] .level { right:0;left:auto;transform-origin:82% top }
 .views button { color:#babbd7;width:40px;height:34px;border-radius:30px }
 @media (hover:hover) {
   .music:not(.dismissed):hover .level { opacity:1;transform:none;pointer-events:auto }
-  #play:hover,#menu:hover { background-color:#ba9fff1a;color:white }
+  #play:hover { background-color:#ba9fff1a;color:white }
   nav a:hover,.language:hover { color:white }
   nav a:hover svg,.language:hover svg { color:#e1d3ff;transform:translateY(-1px) }
 }
@@ -84,27 +84,52 @@ html[dir=ltr] .level { right:0;left:auto;transform-origin:82% top }
   nav a { padding-inline:11px;font-size:14px;gap:6px }
   .controls { gap:12px }
 }
-@media(max-width:760px) {
-  #menu { display:flex }
-  #play,#menu { width:42px;height:42px }
-  #menu[aria-expanded=true] { background:var(--tint) }
-  .controls { gap:10px }
-  .language { font-size:14px;gap:5px }
-  header:has(nav.visible) { margin-bottom:78px }
-  header:has(nav.visible) + main { animation:make-room .24s var(--ease) }
-  nav {
-    display:none;top:calc(100% - 2px);width:min(100%,410px);border-radius:27px;
-    background-color:#0d1035d9;box-shadow:var(--rim),0 12px 32px #02021d60
+
+/* iPad landscape can report a fine pointer when a trackpad is attached. */
+@media (max-width:1024px), (max-width:1380px) and (any-pointer:coarse) {
+  :root {
+    --dock-offset:max(14px,env(safe-area-inset-bottom,0px));
+    --dock-clearance:calc(var(--dock-offset) + 78px);
+    scroll-padding-block-end:var(--dock-clearance)
   }
-  nav.visible { display:flex;animation:unfold .24s var(--ease);transform-origin:top }
-  nav a { flex:1;flex-direction:column;padding:0;gap:4px;height:66px;border-radius:22px }
-  nav a svg { width:20px;height:20px }
-  .nav-track { border-radius:22px }
+  body { padding-bottom:var(--dock-clearance) }
+  /* Keep the two anchor destinations distinct on tall tablets. */
+  #projects { scroll-margin-top:clamp(0px,100svh - 965px,370px) }
+  main > #updates { scroll-margin-top:-48px }
+  .dock {
+    position:fixed;bottom:var(--dock-offset);left:50%;transform:translateX(-50%);
+    width:min(88vw,406px);display:flex;align-items:center;padding:6px;
+    border-radius:100px;background:linear-gradient(150deg,#bbb5ff1c,#9093eb09),#0c0d2dc4;
+    box-shadow:inset 0 0 0 1px #dfd9ff30,inset 0 2px 2px #f6f2ff18,0 6px 26px #02021d47;
+    -webkit-backdrop-filter:blur(22px) saturate(1.55);
+    backdrop-filter:blur(22px) saturate(1.55)
+  }
+  .dock nav,.dock #play {
+    left:auto;translate:none;padding:0;gap:0;background:none;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none
+  }
+  .dock nav { --pad:0px;position:relative;flex:3 }
+  .dock nav a,.dock .music { flex:1 }
+  .dock nav a,.dock #play { min-width:0;height:48px;padding:0;width:100% }
+  .dock nav a span { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%) }
+  .dock nav svg,.dock #play svg { width:24px;height:24px;stroke-width:1.95;color:#f0efff }
+  .dock nav a[aria-current] svg { color:#fff;filter:drop-shadow(0 1px 6px #ddd0ff40) }
+  .dock nav a[aria-current] .cabin { fill:currentColor }
+  .dock .nav-track { background:linear-gradient(135deg,#d7cbff42,#fff2);box-shadow:inset 0 1px 1px #fcfaff20 }
+  .dock .nav-track::after { display:none }
+  .dock .level {
+    top:auto;bottom:100%;padding:0 0 14px;transform:translateY(4px) scale(.96);
+    transform-origin:25% bottom
+  }
+  html[dir=ltr] .dock .level { transform-origin:75% bottom }
+  .dock .level::before { inset:0 0 14px;background-color:#161535ed }
+  .dock #audio-status:not(:empty) { top:auto;bottom:calc(100% + 64px) }
+  .dock .equalizer i { background:#cebaff }
+  .language { font-size:15px;gap:6px }
 }
-@media(max-width:380px) {
-  .controls { gap:7px }
-  .views button { width:34px }
+@media(max-height:480px) and (orientation:landscape) {
+  .dock { max-width:330px }
+  .dock nav a,.dock #play { height:44px }
 }
-@keyframes unfold { from {opacity:0;transform:translateY(-6px) scale(.98)} }
-@keyframes make-room { from {transform:translateY(-78px)} }
-@media(prefers-reduced-motion:reduce){.equalizer i,nav.visible {animation:none}}
+@media(max-width:380px) { .views button { width:34px } }
+@media(prefers-reduced-motion:reduce){.equalizer i {animation:none}}
